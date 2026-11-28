@@ -568,3 +568,24 @@ $("#yr").textContent = new Date().getFullYear();
 applyLang(lang);
 addEventListener("resize", moveLangPill);
 document.fonts && document.fonts.ready.then(moveLangPill);
+
+/* ---------------- телефон: точки-индикаторы для лент со свайпом ---------------- */
+(function swipeDots() {
+  const hint = { ru: "листайте →", ua: "гортайте →" };
+  ["#why .bento", "#srv"].forEach((sel) => {
+    const box = $(sel), dots = document.createElement("div");
+    dots.className = "hdots";
+    box.after(dots);
+    function upd() {
+      const n = box.children.length;
+      if (!n) return;
+      const w = box.children[0].offsetWidth + 12;
+      const i = Math.min(n - 1, Math.round(box.scrollLeft / w));
+      dots.innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("") + (i === 0 ? `<span>${hint[lang]}</span>` : "");
+    }
+    box.addEventListener("scroll", upd, { passive: true });
+    $$(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(upd)));
+    addEventListener("resize", upd);
+    upd();
+  });
+})();

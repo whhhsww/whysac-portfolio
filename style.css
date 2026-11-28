@@ -534,3 +534,76 @@ h3{font-family:var(--head);font-weight:700;font-size:clamp(19px,1.8vw,23px);lett
   .skm-grid{grid-template-columns:repeat(2,1fr)}.skm-grid div:nth-child(n+5){display:none}
   .skd-r{grid-template-columns:4em 1fr auto}.skd-r span:nth-child(2){display:none}
 }
+
+/* ================= мобильная версия ================= */
+a,button{-webkit-tap-highlight-color:transparent}
+.hdots{display:none}
+@media (max-width:640px){
+  /* главный экран: сначала текст и кнопки, иллюстрация — ниже */
+  .hero{min-height:auto;padding:74px 12px 40px}
+  .win-bar{height:36px}
+  .hero-grid{gap:6px;padding:18px 16px 22px}
+  .hero-r{order:1;margin:22px 0 0}
+  .scene{max-width:330px;margin:0 auto}
+  h1{font-size:clamp(38px,11.5vw,48px);margin:18px 0 14px}
+  .lead{font-size:15px}
+  .cta{flex-direction:column;margin:22px 0 24px}
+  .cta .btn{flex:none;width:100%;height:54px}
+  .stats{justify-content:space-between}
+  .stats b{font-size:22px}
+  .who{padding-right:14px}
+  /* шапка */
+  .top{padding:12px 12px}
+  .lang button{padding:9px 11px}
+  .btn-sm{height:40px}
+  /* заголовки секций */
+  h2{font-size:clamp(28px,8.6vw,38px)}
+  .sub{font-size:15px}
+  .sec-head{margin-bottom:28px}
+  .sec{padding:70px 16px 20px}
+  /* схема «вы → разработчик» без прокрутки */
+  .org{overflow:visible;justify-content:space-between;padding:18px 10px}
+  .org-node{min-width:0;flex:none;width:56px}
+  .org-node b{font-size:11px}
+  .org-node small{font-size:10px}
+  .org-ic{width:40px;height:40px;border-radius:12px}
+  .org-ic svg{width:19px;height:19px}
+  .org-ava{width:46px;height:46px;border-radius:14px}
+  .org-line{min-width:8px}
+  /* карточки «почему я» и услуги — горизонтальная лента со свайпом */
+  .bento,.srv{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 6px;scroll-padding:0 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .bento::-webkit-scrollbar,.srv::-webkit-scrollbar{display:none}
+  .bento>*,.srv>*{scroll-snap-align:start}
+  .bento .card.rv{opacity:1;transform:none}
+  .card{padding:16px 16px 20px}
+  .viz{height:170px}
+  .scard:hover{transform:none}
+  .hdots{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:14px}
+  .hdots i{width:6px;height:6px;border-radius:99px;background:var(--line2);transition:width .3s,background .3s}
+  .hdots i.on{width:20px;background:var(--g)}
+  .hdots span{font-size:11px;color:var(--mut2);font-family:var(--mono);margin-left:8px}
+  /* карусель «опыт» — выше, чтобы иллюстрации читались */
+  .car{height:min(112vw,420px)}
+  .wcard{width:90%;margin-left:-45%}
+  .sk{font-size:12px;padding:14px}
+  .car-info{margin-top:22px}
+  .car-info p{font-size:15px}
+  .car-ctl{gap:10px}
+  .car-ctl .btn{flex:1;max-width:220px}
+  .dots{gap:2px}
+  .dots button{width:20px;height:20px;background:none;position:relative}
+  .dots button::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:99px;background:var(--line2);transition:all .4s}
+  .dots button.on{width:34px;background:none}
+  .dots button.on::after{width:22px;margin-left:-11px;background:var(--g)}
+  /* подход */
+  .proc{padding:12px;border-radius:24px}
+  .proc-viz{min-height:240px;padding:14px}
+  .proc-txt{padding:10px 6px 6px}
+  .proc-txt p{min-height:6em;font-size:15px}
+  .range-ticks button{padding:8px 6px}
+  /* связь */
+  .contact{padding:46px 16px;border-radius:26px}
+  .ct-chips a{height:52px}
+  .foot{padding-bottom:110px}
+  .foot-row{justify-content:center;text-align:center}
+}
