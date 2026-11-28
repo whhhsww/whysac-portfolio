@@ -62,7 +62,7 @@
         <p class="lead" data-i18n="lead">Один разработчик вместо студии. Пишете в Telegram — через пару дней открываете рабочую версию своего сайта.</p>
         <div class="cta">
           <a class="btn btn-light" href="#contact"><span data-i18n="cta1">Рассказать идею</span> <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#works" data-i18n="cta2">Что уже работает</a>
+          <a class="btn btn-ghost" href="#works" data-i18n="cta2">Что я умею</a>
         </div>
         <div class="stats">
           <div><b>0</b><small data-i18n="st1">посредников</small></div>
@@ -200,9 +200,9 @@
 <!-- РАБОТЫ -->
 <section id="works" class="sec">
   <div class="sec-head rv">
-    <span class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="worksTag">Работы</span></span>
-    <h2 data-i18n="worksH">Уже работает</h2>
-    <p class="sub" data-i18n="worksSub">Живые сайты, а не картинки — листайте.</p>
+    <span class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="worksTag">Опыт</span></span>
+    <h2 data-i18n="worksH">Что я уже умею</h2>
+    <p class="sub" data-i18n="worksSub">Всё это уже делал руками — соберу и для вас. Листайте.</p>
   </div>
   <div class="car rv" id="car">
     <div class="car-stage" id="carStage"></div>
@@ -211,9 +211,10 @@
     <small class="mono" id="wType"></small>
     <h3 id="wTitle"></h3>
     <p id="wDesc"></p>
+    <div class="wtags" id="wTags"></div>
     <div class="car-ctl">
       <button class="rnd" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <a class="btn btn-light" id="wLink" href="#" target="_blank" rel="noopener"><span data-i18n="openSite">Открыть сайт</span> <svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <a class="btn btn-light" id="wLink" href="#" target="_blank" rel="noopener"><span data-i18n="openSite">Хочу такое</span> <svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       <button class="rnd" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
     <div class="dots" id="dots"></div>
@@ -276,7 +277,7 @@
 <nav class="dock" id="dock" aria-label="Навигация">
   <a href="#home" data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-i18n="dHome">Главная</span></a>
   <a href="#why" data-sec="why"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="dWhy">Почему я</span></a>
-  <a href="#works" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="dWorks">Работы</span></a>
+  <a href="#works" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="dWorks">Опыт</span></a>
   <a href="#services" data-sec="services"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><span data-i18n="dSrv">Услуги</span></a>
   <a href="#process" data-sec="process"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span data-i18n="dPr">Подход</span></a>
   <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20.5l1.5-4.6A8 8 0 1121 12z"/></svg><span data-i18n="dCt">Связь</span></a>

@@ -1,7 +1,7 @@
 "use strict";
 /* ============================================================
    whysac — портфолио. Тексты RU/UA — в объекте T.
-   Работы — WORKS, услуги — SERVICES, этапы — STEPS.
+   Опыт (карусель) — SKILLS, услуги — SERVICES, этапы — STEPS.
    ============================================================ */
 const TG = "whysac";
 const tgLink = (msg) => "https://t.me/" + TG + (msg ? "?text=" + encodeURIComponent(msg) : "");
@@ -16,7 +16,7 @@ const T = {
     status: "открыт к проектам", write: "Написать", profile: "профиль", role: "веб-разработчик",
     h1a: "Из идеи —", h1b: "в",
     lead: "Один разработчик вместо студии. Пишете в Telegram — через пару дней открываете рабочую версию своего сайта.",
-    cta1: "Рассказать идею", cta2: "Что уже работает",
+    cta1: "Рассказать идею", cta2: "Что я умею",
     st1: "посредников", st2: "дней до запуска", st3: "адаптив под телефон",
     whyTag: "Почему я", whyH: "Без студии, без менеджеров, без воды", whySub: "Говорите с тем, кто пишет код.",
     orgYou: "Вы", orgMgr: "Менеджер", orgMgrT: "+1 день", orgLead: "Тимлид", orgLeadT: "+2 дня", orgDev: "Разработчик",
@@ -33,13 +33,13 @@ const T = {
     c5h: "Без чёрного ящика", c5p: "Каждая версия — на тестовой ссылке. Видите прогресс, а не «почти готово».",
     heatL: "правки и обновления после запуска", less: "меньше", more: "больше",
     c6h: "После запуска — на связи", c6p: "Правки, новые разделы, цены в меню — пишете, и я обновляю.",
-    worksTag: "Работы", worksH: "Уже работает", worksSub: "Живые сайты, а не картинки — листайте.", openSite: "Открыть сайт",
+    worksTag: "Опыт", worksH: "Что я уже умею", worksSub: "Всё это уже делал руками — соберу и для вас. Листайте.", openSite: "Хочу такое", wantMsg: "Привет! Хочу такое: ",
     srvTag: "Услуги", srvH: "Что могу собрать", srvSub: "Жмите «Обсудить» — сообщение уже набрано.",
     price: "Цена — в ЛС", discuss: "Обсудить",
     prTag: "Подход", prH: "От «привет» до запуска", prSub: "Шесть шагов. Потяните ползунок.",
     ctTag: "Связь", ctH: "Напишите — через 15 минут у идеи будет план", ctSub: "Выберите тему — сообщение уже набрано.",
     free: "Консультация бесплатная", footS: "сайты, лендинги, магазины",
-    dHome: "Главная", dWhy: "Почему я", dWorks: "Работы", dSrv: "Услуги", dPr: "Подход", dCt: "Связь",
+    dHome: "Главная", dWhy: "Почему я", dWorks: "Опыт", dSrv: "Услуги", dPr: "Подход", dCt: "Связь",
     typed: ["сайт", "лендинг", "магазин", "заявки"],
     days: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
     months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
@@ -57,7 +57,7 @@ const T = {
     status: "відкритий до проєктів", write: "Написати", profile: "профіль", role: "веб-розробник",
     h1a: "Від ідеї —", h1b: "до",
     lead: "Один розробник замість студії. Пишете в Telegram — за кілька днів відкриваєте робочу версію свого сайту.",
-    cta1: "Розповісти ідею", cta2: "Що вже працює",
+    cta1: "Розповісти ідею", cta2: "Що я вмію",
     st1: "посередників", st2: "днів до запуску", st3: "адаптив під телефон",
     whyTag: "Чому я", whyH: "Без студії, без менеджерів, без води", whySub: "Говорите з тим, хто пише код.",
     orgYou: "Ви", orgMgr: "Менеджер", orgMgrT: "+1 день", orgLead: "Тімлід", orgLeadT: "+2 дні", orgDev: "Розробник",
@@ -74,13 +74,13 @@ const T = {
     c5h: "Без чорної скриньки", c5p: "Кожна версія — на тестовому посиланні. Бачите прогрес, а не «майже готово».",
     heatL: "правки й оновлення після запуску", less: "менше", more: "більше",
     c6h: "Після запуску — на зв'язку", c6p: "Правки, нові розділи, ціни в меню — пишете, і я оновлюю.",
-    worksTag: "Роботи", worksH: "Вже працює", worksSub: "Живі сайти, а не картинки — гортайте.", openSite: "Відкрити сайт",
+    worksTag: "Досвід", worksH: "Що я вже вмію", worksSub: "Усе це вже робив руками — зберу і для вас. Гортайте.", openSite: "Хочу таке", wantMsg: "Привіт! Хочу таке: ",
     srvTag: "Послуги", srvH: "Що можу зібрати", srvSub: "Тисніть «Обговорити» — повідомлення вже набране.",
     price: "Ціна — в ОП", discuss: "Обговорити",
     prTag: "Підхід", prH: "Від «привіт» до запуску", prSub: "Шість кроків. Потягніть повзунок.",
     ctTag: "Зв'язок", ctH: "Напишіть — за 15 хвилин в ідеї буде план", ctSub: "Оберіть тему — повідомлення вже набране.",
     free: "Консультація безкоштовна", footS: "сайти, лендинги, магазини",
-    dHome: "Головна", dWhy: "Чому я", dWorks: "Роботи", dSrv: "Послуги", dPr: "Підхід", dCt: "Зв'язок",
+    dHome: "Головна", dWhy: "Чому я", dWorks: "Досвід", dSrv: "Послуги", dPr: "Підхід", dCt: "Зв'язок",
     typed: ["сайту", "лендингу", "магазину", "заявок"],
     days: ["неділя", "понеділок", "вівторок", "середа", "четвер", "пʼятниця", "субота"],
     months: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
@@ -95,38 +95,106 @@ const T = {
   },
 };
 
-/* ---------------- работы ---------------- */
-const WORKS = [
+/* ---------------- опыт / возможности ---------------- */
+// bar — подпись в «адресной строке» карточки, viz(L) — HTML-иллюстрация
+const SKILLS = [
   {
-    url: "https://route66.in.ua/", host: "route66.in.ua", title: "Route 66 Coffee Diner",
-    type: { ru: "Сайт кафе · админка", ua: "Сайт кафе · адмінка" },
-    desc: { ru: "Ретро-дайнер: меню на видео-фоне, 3D-анимация на главной, свой домен и админка, где владелец сам меняет цены.",
-            ua: "Ретро-дайнер: меню на відео-фоні, 3D-анімація на головній, свій домен і адмінка, де власник сам змінює ціни." },
-    tags: ["Firebase", "Admin", "Video", "Domain"],
+    bar: "menu.html",
+    type: { ru: "опыт · 4 реальных сайта", ua: "досвід · 4 реальні сайти" },
+    title: { ru: "Сайты для кафе и заведений", ua: "Сайти для кафе й закладів" },
+    desc: { ru: "Уже делал сайты для кофейни, дайнера, шаурмичной и автосервиса: меню с ценами в гривнах, фото, видео-фон, отзывы, адрес и часы работы.",
+            ua: "Вже робив сайти для кавʼярні, дайнера, шаурмічної та автосервісу: меню з цінами в гривнях, фото, відео-фон, відгуки, адреса й години роботи." },
+    tags: { ru: ["Меню", "Цены", "Видео-фон", "Отзывы"], ua: ["Меню", "Ціни", "Відео-фон", "Відгуки"] },
+    viz: (L) => {
+      const ru = L === "ru";
+      const items = ru ? [["☕", "Капучино", "65"], ["🥛", "Латте", "70"], ["🍰", "Чизкейк", "95"], ["🥐", "Круассан", "55"], ["🍫", "Брауни", "80"], ["🧃", "Лимонад", "60"]]
+                       : [["☕", "Капучино", "65"], ["🥛", "Лате", "70"], ["🍰", "Чізкейк", "95"], ["🥐", "Круасан", "55"], ["🍫", "Брауні", "80"], ["🧃", "Лимонад", "60"]];
+      return `<div class="sk sk-menu"><div class="skm-top"><b>Coffee&nbsp;&amp;&nbsp;Food</b><span class="skm-vid">▶ ${ru ? "видео-фон" : "відео-фон"}</span></div>
+        <div class="skm-tabs"><span class="on">${ru ? "Кофе" : "Кава"}</span><span>${ru ? "Десерты" : "Десерти"}</span><span>${ru ? "Завтраки" : "Сніданки"}</span></div>
+        <div class="skm-grid">${items.map(([e, n, p], i) => `<div style="--d:${i * .08}s"><i>${e}</i><span>${n}</span><b>${p} ₴</b></div>`).join("")}</div></div>`;
+    },
   },
   {
-    url: "https://whhhsww.github.io/shaurma-arsen/", host: "shaurma-arsen", title: "Шаурма у Арсена",
-    type: { ru: "Сайт заведения · меню", ua: "Сайт закладу · меню" },
-    desc: { ru: "Меню шаурмы, соусов и напитков с ценами в гривнах, два языка и удобный заказ с телефона.",
-            ua: "Меню шаурми, соусів і напоїв з цінами в гривнях, дві мови та зручне замовлення з телефона." },
-    tags: ["Menu", "UA/RU", "Mobile"],
+    bar: "admin.html",
+    type: { ru: "опыт · своя админка", ua: "досвід · власна адмінка" },
+    title: { ru: "Админ-панель для владельца", ua: "Адмін-панель для власника" },
+    desc: { ru: "Владелец сам меняет меню, цены и тексты — вход по паролю, данные в облачной базе Firebase, защита от ботов. Программист для каждой правки не нужен.",
+            ua: "Власник сам змінює меню, ціни й тексти — вхід за паролем, дані в хмарній базі Firebase, захист від ботів. Програміст для кожної правки не потрібен." },
+    tags: { ru: ["Firebase", "Вход по паролю", "Защита", "Без кода"], ua: ["Firebase", "Вхід за паролем", "Захист", "Без коду"] },
+    viz: (L) => {
+      const ru = L === "ru";
+      const rows = ru ? [["Капучино", "65"], ["Латте", "70"], ["Чизкейк", "95"]] : [["Капучино", "65"], ["Лате", "70"], ["Чізкейк", "95"]];
+      return `<div class="sk sk-admin"><aside><b>Admin</b><span class="on">${ru ? "Меню" : "Меню"}</span><span>${ru ? "Цены" : "Ціни"}</span><span>${ru ? "Отзывы" : "Відгуки"}</span><span>${ru ? "Настройки" : "Налаштування"}</span></aside>
+        <div class="ska-main"><div class="ska-h">${ru ? "Меню · Кофе" : "Меню · Кава"}</div>
+        ${rows.map(([n, p], i) => `<div class="ska-row${i === 1 ? " edit" : ""}"><span>${n}</span><span class="ska-in">${i === 1 ? '<em class="ska-type">75</em>' : p} ₴</span></div>`).join("")}
+        <div class="ska-save">${ru ? "Сохранить изменения" : "Зберегти зміни"}</div>
+        <div class="ska-toast">✓ ${ru ? "Сохранено · уже на сайте" : "Збережено · вже на сайті"}</div></div></div>`;
+    },
   },
   {
-    url: "https://whhhsww.github.io/german-garage/", host: "german-garage", title: "German Garage",
-    type: { ru: "Сайт СТО · услуги", ua: "Сайт СТО · послуги" },
-    desc: { ru: "СТО для BMW, Mercedes и Audi: услуги с ценами, примеры работ, отзывы и запись на ремонт.",
-            ua: "СТО для BMW, Mercedes та Audi: послуги з цінами, приклади робіт, відгуки й запис на ремонт." },
-    tags: ["Services", "Prices", "Reviews"],
+    bar: "animations.css",
+    type: { ru: "опыт · этот сайт тоже", ua: "досвід · цей сайт теж" },
+    title: { ru: "Анимации и 3D-эффекты", ua: "Анімації та 3D-ефекти" },
+    desc: { ru: "3D-панели на главной, параллакс за мышкой, живой фон, прелоадер, плавное появление блоков — сайт запоминается, а не выглядит шаблоном.",
+            ua: "3D-панелі на головній, паралакс за мишкою, живий фон, прелоадер, плавна поява блоків — сайт запамʼятовується, а не виглядає шаблоном." },
+    tags: { ru: ["3D", "Параллакс", "Canvas", "Плавность"], ua: ["3D", "Паралакс", "Canvas", "Плавність"] },
+    viz: () => `<div class="sk sk-3d"><div class="sk3-ring">${[0, 1, 2, 3, 4, 5].map((i) => `<div style="--i:${i}"><i></i><i class="w60"></i><i class="w40"></i></div>`).join("")}</div></div>`,
   },
   {
-    url: "https://whhhsww.github.io/fento/", host: "fento", title: "Fento",
-    type: { ru: "Сайт кофейни · десерты", ua: "Сайт кавʼярні · десерти" },
-    desc: { ru: "Кофейня с десертами в форме фруктов: витрина десертов, меню напитков, отзывы гостей.",
-            ua: "Кавʼярня з десертами у формі фруктів: вітрина десертів, меню напоїв, відгуки гостей." },
-    tags: ["Menu", "Gallery", "Reviews"],
+    bar: "landing.html",
+    type: { ru: "легко соберу", ua: "легко зберу" },
+    title: { ru: "Лендинг с заявками в Telegram", ua: "Лендинг із заявками в Telegram" },
+    desc: { ru: "Одна страница, которая продаёт: сильный оффер, кнопки и форма. Заявка сразу прилетает вам в Telegram — ничего не теряется.",
+            ua: "Одна сторінка, яка продає: сильний офер, кнопки й форма. Заявка одразу прилітає вам у Telegram — нічого не губиться." },
+    tags: { ru: ["Форма", "Telegram", "Кнопки", "Конверсия"], ua: ["Форма", "Telegram", "Кнопки", "Конверсія"] },
+    viz: (L) => {
+      const ru = L === "ru";
+      return `<div class="sk sk-land"><div class="skl-page"><i class="w80 big"></i><i class="w60"></i><div class="skl-form"><span>${ru ? "Имя" : "Імʼя"}</span><span>+380 ··· ·· ··</span><b>${ru ? "Оставить заявку" : "Залишити заявку"}</b></div></div>
+        <div class="skl-tg"><img src="ava.svg" alt=""><div><b>${ru ? "🔔 Новая заявка" : "🔔 Нова заявка"}</b><span>${ru ? "Олег · +380 67 ··· ·· ··" : "Олег · +380 67 ··· ·· ··"}</span><span>${ru ? "«Нужен сайт для салона»" : "«Потрібен сайт для салону»"}</span></div></div></div>`;
+    },
+  },
+  {
+    bar: "ru · ua",
+    type: { ru: "опыт · в каждом проекте", ua: "досвід · у кожному проєкті" },
+    title: { ru: "Два языка и адаптив", ua: "Дві мови та адаптив" },
+    desc: { ru: "Переключатель RU/UA, который запоминает выбор. Вёрстка сначала под телефон — сайт аккуратный на любом экране, без «поехавших» блоков.",
+            ua: "Перемикач RU/UA, який запамʼятовує вибір. Верстка спочатку під телефон — сайт акуратний на будь-якому екрані, без «поїхавших» блоків." },
+    tags: { ru: ["RU / UA", "Mobile first", "Планшет", "ПК"], ua: ["RU / UA", "Mobile first", "Планшет", "ПК"] },
+    viz: () => `<div class="sk sk-lang"><div class="skg-pc"><div class="skg-sw"><span>RU</span><span>UA</span></div><div class="skg-t"><b class="t-ru">Привет!</b><b class="t-ua">Привіт!</b></div><i class="w80"></i><i class="w60"></i><div class="skg-cards"><i></i><i></i><i></i></div></div>
+      <div class="skg-ph"><div class="skg-t"><b class="t-ru">Привет!</b><b class="t-ua">Привіт!</b></div><i class="w80"></i><i class="w60"></i><i class="blk"></i><i class="blk"></i></div></div>`,
+  },
+  {
+    bar: "yourbrand.com.ua",
+    type: { ru: "опыт · свой домен", ua: "досвід · власний домен" },
+    title: { ru: "Домен, хостинг и запуск", ua: "Домен, хостинг і запуск" },
+    desc: { ru: "Подключаю ваш домен (.com.ua, .in.ua, .com), настраиваю DNS и HTTPS, размещаю на бесплатном хостинге — платите только за домен.",
+            ua: "Підключаю ваш домен (.com.ua, .in.ua, .com), налаштовую DNS і HTTPS, розміщую на безкоштовному хостингу — платите лише за домен." },
+    tags: { ru: ["DNS", "HTTPS", "GitHub Pages", "Бесплатный хостинг"], ua: ["DNS", "HTTPS", "GitHub Pages", "Безкоштовний хостинг"] },
+    viz: (L) => {
+      const ru = L === "ru";
+      return `<div class="sk sk-dns mono"><div class="skd-h">~ % dns check yourbrand.com.ua</div>
+        <div class="skd-r" style="--d:.2s"><span>A</span><span>@</span><span>185.199.108.153</span><b>✓</b></div>
+        <div class="skd-r" style="--d:.5s"><span>CNAME</span><span>www</span><span>whysac.github.io</span><b>✓</b></div>
+        <div class="skd-r" style="--d:.8s"><span>SSL</span><span>https</span><span>${ru ? "сертификат выдан" : "сертифікат видано"}</span><b>✓</b></div>
+        <div class="skd-ok" style="--d:1.2s"><i class="pulse"></i> yourbrand.com.ua — ${ru ? "онлайн" : "онлайн"}</div></div>`;
+    },
+  },
+  {
+    bar: "game · three.js",
+    type: { ru: "опыт · онлайн-шутер", ua: "досвід · онлайн-шутер" },
+    title: { ru: "Браузерные 3D-игры", ua: "Браузерні 3D-ігри" },
+    desc: { ru: "Делаю онлайн-шутер прямо в браузере на Three.js: баллистика, зоны попаданий, прицелы, дым, карты и мультиплеер через WebSocket.",
+            ua: "Роблю онлайн-шутер просто в браузері на Three.js: балістика, зони влучань, приціли, дим, мапи та мультиплеєр через WebSocket." },
+    tags: { ru: ["Three.js", "WebSocket", "Node.js", "Мультиплеер"], ua: ["Three.js", "WebSocket", "Node.js", "Мультиплеєр"] },
+    viz: (L) => {
+      const ru = L === "ru";
+      return `<div class="sk sk-game"><div class="skx-floor"></div><div class="skx-sun"></div>
+        <div class="skx-hud tl mono">● ${ru ? "онлайн" : "онлайн"}: 12</div><div class="skx-hud tr mono">K/D 7 / 2</div>
+        <div class="skx-cross"><i></i><i></i><i></i><i></i></div>
+        <div class="skx-hud bl"><span class="mono">HP</span><div class="skx-hp"><i></i></div></div><div class="skx-hud br mono"><b>30</b> / 90</div></div>`;
+    },
   },
 ];
-
 /* ---------------- услуги ---------------- */
 const ICONS = {
   rocket: '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-1.5 6-1 6-1s.5 3-1 6l-6 6-5-5z"/><circle cx="15" cy="9" r="1.5"/><path d="M9 10H5l3-3h4M14 15v4l3-3v-4"/>',
@@ -193,7 +261,7 @@ function applyLang(l) {
   $$("[data-i18n]").forEach((el) => { const v = D[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
   $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
   moveLangPill();
-  renderServices(); renderChips(); renderWorkInfo(); renderStep(); setLockTime();
+  renderServices(); renderChips(); renderSkillViz(); renderWorkInfo(); renderStep(); setLockTime();
   typer.reset();
 }
 function moveLangPill() {
@@ -377,34 +445,25 @@ function setLockTime() {
 }
 setInterval(setLockTime, 20000);
 
-/* ---------------- карусель работ ---------------- */
+/* ---------------- карусель «опыт» ---------------- */
 let wi = 0;
 const stage = $("#carStage");
-const cards = WORKS.map((w, i) => {
+const cards = SKILLS.map((w, i) => {
   const c = document.createElement("div");
   c.className = "wcard";
-  c.innerHTML = `<div class="wbar"><i></i><i></i><i></i><span>${w.host}</span></div><div class="wview"><div class="ph"><b>${w.title}</b></div></div>`;
+  c.innerHTML = `<div class="wbar"><i></i><i></i><i></i><span>${w.bar}</span></div><div class="wview"></div>`;
   c.addEventListener("click", () => { if (i !== wi) go(i); });
   stage.appendChild(c);
   return c;
 });
-$("#dots").innerHTML = WORKS.map((_, i) => `<button aria-label="${i + 1}"></button>`).join("");
+$("#dots").innerHTML = SKILLS.map((_, i) => `<button aria-label="${i + 1}"></button>`).join("");
 $$("#dots button").forEach((b, i) => b.addEventListener("click", () => go(i)));
 
-function fitFrames() {
-  cards.forEach((c) => { const f = $("iframe", c); if (f) f.style.transform = `scale(${c.clientWidth / 1280})`; });
-}
-function ensureFrame(i) {
-  const c = cards[i], v = $(".wview", c);
-  if ($("iframe", v)) return;
-  const f = document.createElement("iframe");
-  f.src = WORKS[i].url; f.loading = "lazy"; f.tabIndex = -1; f.title = WORKS[i].title;
-  f.setAttribute("sandbox", "allow-scripts allow-same-origin");
-  f.style.transform = `scale(${c.clientWidth / 1280})`;
-  v.appendChild(f);
+function renderSkillViz() {
+  cards.forEach((c, i) => { $(".wview", c).innerHTML = SKILLS[i].viz(lang); });
 }
 function layout() {
-  const n = WORKS.length;
+  const n = SKILLS.length;
   cards.forEach((c, i) => {
     let o = i - wi;
     if (o > n / 2) o -= n; if (o < -n / 2) o += n;
@@ -414,20 +473,23 @@ function layout() {
     c.style.zIndex = 10 - a;
     c.style.pointerEvents = a > 1.5 ? "none" : "auto";
     c.style.filter = a ? "saturate(.6) brightness(.7)" : "none";
+    const was = c.classList.contains("act");
     c.classList.toggle("act", a === 0);
-    if (a <= 1 && framesOn) ensureFrame(i);
+    // перезапуск анимации иллюстрации при показе карточки
+    if (a === 0 && !was) { const v = $(".wview", c); v.innerHTML = SKILLS[i].viz(lang); }
   });
   $$("#dots button").forEach((b, i) => b.classList.toggle("on", i === wi));
   renderWorkInfo();
 }
 function renderWorkInfo() {
-  const w = WORKS[wi];
-  $("#wType").textContent = `${w.type[lang]} · ${wi + 1}/${WORKS.length}`;
-  $("#wTitle").textContent = w.title;
+  const w = SKILLS[wi];
+  $("#wType").textContent = `${w.type[lang]} · ${wi + 1}/${SKILLS.length}`;
+  $("#wTitle").textContent = w.title[lang];
   $("#wDesc").textContent = w.desc[lang];
-  $("#wLink").href = w.url;
+  $("#wTags").innerHTML = w.tags[lang].map((t) => `<span>${t}</span>`).join("");
+  $("#wLink").href = tgLink(T[lang].wantMsg + w.title[lang].toLowerCase() + ".");
 }
-function go(i) { wi = (i + WORKS.length) % WORKS.length; layout(); }
+function go(i) { wi = (i + SKILLS.length) % SKILLS.length; layout(); }
 $("#prev").addEventListener("click", () => go(wi - 1));
 $("#next").addEventListener("click", () => go(wi + 1));
 (function swipe() {
@@ -435,10 +497,7 @@ $("#next").addEventListener("click", () => go(wi + 1));
   car.addEventListener("pointerdown", (e) => (x0 = e.clientX));
   addEventListener("pointerup", (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(wi + (dx < 0 ? 1 : -1)); });
 })();
-addEventListener("resize", fitFrames);
-// живые превью грузим, только когда до «Работ» осталось недалеко
-let framesOn = false;
-new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { framesOn = true; ob.disconnect(); layout(); } }, { rootMargin: "800px 0px" }).observe($("#car"));
+renderSkillViz();
 layout();
 
 /* ---------------- услуги ---------------- */
