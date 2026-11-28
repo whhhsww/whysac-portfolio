@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>whysac — сайты и лендинги</title>
+<meta name="description" content="whysac — веб-разработчик. Сайты, лендинги и магазины под ключ: дизайн, вёрстка, домен, хостинг. Пишите в Telegram @whysac.">
+<meta name="theme-color" content="#040806">
+<meta property="og:title" content="whysac — сайты и лендинги">
+<meta property="og:description" content="Один разработчик вместо студии. Пишете в Telegram — через пару дней смотрите рабочую версию.">
+<link rel="icon" href="ava.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- прелоадер -->
+<div id="loader">
+  <div class="ld-in">
+    <img src="ava.svg" alt="" class="ld-ava">
+    <div class="ld-num"><span id="ldn">0</span>%</div>
+    <div class="ld-bar"><i id="ldb"></i></div>
+  </div>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"></div>
+
+<!-- шапка -->
+<header class="top">
+  <a href="#home" class="brand"><img src="ava.svg" alt="" class="ava-sm">whysac</a>
+  <div class="status"><i class="pulse"></i><span data-i18n="status">открыт к проектам</span></div>
+  <div class="top-r">
+    <div class="lang" role="group" aria-label="Язык">
+      <span class="lang-pill"></span>
+      <button data-lang="ru">RU</button>
+      <button data-lang="ua">UA</button>
+    </div>
+    <a class="btn btn-light btn-sm" href="https://t.me/whysac" target="_blank" rel="noopener" data-i18n="write">Написать</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ГЛАВНАЯ -->
+<section id="home" class="hero">
+  <div class="win rv">
+    <div class="win-bar"><i></i><i></i><i></i><span>whysac — <span data-i18n="profile">профиль</span></span></div>
+    <div class="hero-grid">
+      <div class="hero-l">
+        <div class="who">
+          <img src="ava.svg" alt="whysac" class="ava">
+          <div>
+            <b>whysac <svg class="verified" viewBox="0 0 24 24"><path d="M12 1.5l2.6 2 3.3-.2.9 3.2 2.8 1.8-1.1 3.1 1.1 3.1-2.8 1.8-.9 3.2-3.3-.2-2.6 2-2.6-2-3.3.2-.9-3.2-2.8-1.8 1.1-3.1L2.4 8.3l2.8-1.8.9-3.2 3.3.2z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#04140a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
+            <small>@whysac · <span data-i18n="role">веб-разработчик</span></small>
+          </div>
+        </div>
+        <h1><span data-i18n="h1a">Из идеи —</span><br><span data-i18n="h1b">в</span> <span id="typed" class="typed">сайт</span><span class="caret"></span></h1>
+        <p class="lead" data-i18n="lead">Один разработчик вместо студии. Пишете в Telegram — через пару дней открываете рабочую версию своего сайта.</p>
+        <div class="cta">
+          <a class="btn btn-light" href="#contact"><span data-i18n="cta1">Рассказать идею</span> <svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#works" data-i18n="cta2">Что уже работает</a>
+        </div>
+        <div class="stats">
+          <div><b>0</b><small data-i18n="st1">посредников</small></div>
+          <div><b>3–7</b><small data-i18n="st2">дней до запуска</small></div>
+          <div><b>100%</b><small data-i18n="st3">адаптив под телефон</small></div>
+        </div>
+      </div>
+
+      <div class="hero-r">
+        <div class="scene" id="scene">
+          <div class="chip chip-term" data-depth="1.6"><span class="mono">~ % whysac deploy</span> <b>✓</b></div>
+          <div class="mock" data-depth=".6">
+            <div class="mock-bar"><i></i><i></i><i></i><span class="mono">yourbrand.com</span></div>
+            <div class="mock-body">
+              <div class="mk-nav"><i></i><span></span><span></span><span></span></div>
+              <div class="mk-hero"><div><i class="w80"></i><i class="w60"></i><i class="btnk"></i></div><div class="mk-img"></div></div>
+              <div class="mk-cards"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="code" data-depth="1.1">
+            <div class="code-h mono">index.html</div>
+            <pre class="mono" id="codeTyped"></pre>
+          </div>
+          <div class="phone" data-depth="1.4">
+            <div class="ph-notch"></div>
+            <div class="ph-scr"><i class="w80"></i><div class="ph-img"></div><i class="w60"></i><i class="w40"></i><i class="btnk"></i></div>
+          </div>
+          <div class="tile t1" data-depth="2"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+          <div class="tile t2" data-depth="2.4"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+          <div class="tile t3" data-depth="1.8"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.6 6.7 19.5l1.1-6L3.4 9.3l6-.8z"/></svg></div>
+          <div class="tile t4" data-depth="2.2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+          <div class="chip chip-await" data-depth="1.9"><span class="mono">await <em>site</em>.launch()</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- бегущая строка -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-row"><div class="mq-track" id="mq1"></div></div>
+  <div class="mq-row rev"><div class="mq-track" id="mq2"></div></div>
+</div>
+
+<!-- ПОЧЕМУ Я -->
+<section id="why" class="sec">
+  <div class="sec-head rv">
+    <span class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="whyTag">Почему я</span></span>
+    <h2 data-i18n="whyH">Без студии, без менеджеров, без воды</h2>
+    <p class="sub" data-i18n="whySub">Говорите с тем, кто пишет код.</p>
+  </div>
+
+  <div class="org rv">
+    <div class="org-node"><span class="org-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b data-i18n="orgYou">Вы</b></div>
+    <div class="org-line"><span class="org-pkt"></span></div>
+    <div class="org-node off"><span class="org-ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg></span><b data-i18n="orgMgr">Менеджер</b><small data-i18n="orgMgrT">+1 день</small></div>
+    <div class="org-line off"></div>
+    <div class="org-node off"><span class="org-ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c1-3.5 3.5-5 6-5s5 1.5 6 5M15 15c2.5 0 4.5 1.3 5.5 4"/></svg></span><b data-i18n="orgLead">Тимлид</b><small data-i18n="orgLeadT">+2 дня</small></div>
+    <div class="org-line off"></div>
+    <div class="org-node me"><img src="ava.svg" alt="" class="org-ava"><b data-i18n="orgDev">Разработчик</b><small>whysac</small></div>
+  </div>
+  <p class="org-cap rv"><i class="pulse"></i><span data-i18n="orgCap">0 посредников · ответ ~15 минут</span></p>
+
+  <div class="bento">
+    <article class="card rv">
+      <div class="viz viz-chat">
+        <div class="bub in"><span data-i18n="b1q">Можно кнопку «Позвонить» сделать больше?</span><small>14:02</small></div>
+        <div class="bub out"><span data-i18n="b1a">Готово, обновил — гляньте 👀</span><small>14:09 ✓✓</small></div>
+      </div>
+      <h3 data-i18n="c1h">Напрямую к коду</h3>
+      <p data-i18n="c1p">Вопрос в Telegram — ответ от того, кто пишет код. Без испорченного телефона.</p>
+    </article>
+
+    <article class="card rv">
+      <div class="viz viz-chart">
+        <div class="lg"><span><i class="grey"></i><span data-i18n="usual">обычно</span></span><span><i></i><span data-i18n="withMe">со мной</span></span></div>
+        <svg viewBox="0 0 300 120" preserveAspectRatio="none">
+          <path class="ln-grey" d="M10 96 C 80 92, 120 80, 170 58 S 260 18, 290 12"/>
+          <path class="ln-green" d="M10 70 L 290 70"/>
+          <circle cx="290" cy="12" r="4" class="dot-grey"/><circle cx="290" cy="70" r="5" class="dot-green"/>
+        </svg>
+        <div class="ax"><span data-i18n="start">старт</span><span data-i18n="finish">сдача</span></div>
+        <span class="badge b-grey">+40%</span><span class="badge b-green" data-i18n="fixed">фикс</span>
+      </div>
+      <h3 data-i18n="c2h">Цена не ползёт</h3>
+      <p data-i18n="c2p">Сумма называется заранее и не растёт по ходу работы.</p>
+    </article>
+
+    <article class="card rv">
+      <div class="viz viz-list">
+        <div><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.4-1-2.5 0-.8.7-1.5 1.5-1.5H16a5 5 0 005-5c0-4-4-7.5-9-7.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg></span><span data-i18n="l1">Дизайн</span><b>✓</b></div>
+        <div><span class="li-ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></span><span data-i18n="l2">Вёрстка и код</span><b>✓</b></div>
+        <div><span class="li-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><span data-i18n="l3">Хостинг</span><b>✓</b></div>
+        <div><span class="li-ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><span data-i18n="l4">Домен · SSL</span><b>✓</b></div>
+      </div>
+      <h3 data-i18n="c3h">Одни руки — весь проект</h3>
+      <p data-i18n="c3p">Дизайн, вёрстка, админка, домен и хостинг — всё в одном месте.</p>
+    </article>
+
+    <article class="card rv">
+      <div class="viz viz-time">
+        <div class="tl-step"><span class="tl-dot">✓</span><b data-i18n="t1">Задача</b><small data-i18n="t1s">день 1</small></div>
+        <div class="tl-ln"></div>
+        <div class="tl-step"><span class="tl-dot">✓</span><b data-i18n="t2">Макет</b><small data-i18n="t2s">день 2</small></div>
+        <div class="tl-ln"></div>
+        <div class="tl-step"><span class="tl-dot">✓</span><b data-i18n="t3">Демо</b><small data-i18n="t3s">по ссылке</small></div>
+      </div>
+      <h3 data-i18n="c4h">Демо через пару дней</h3>
+      <p data-i18n="c4p">Рабочая версия по ссылке, которую можно открыть на телефоне и потрогать.</p>
+    </article>
+
+    <article class="card rv">
+      <div class="viz viz-lock">
+        <div class="lock">
+          <small id="lockDate">четверг, 27 ноября</small>
+          <b id="lockTime">14:02</b>
+          <div class="notif"><img src="ava.svg" alt=""><div><b data-i18n="nT">Тестовая версия сайта</b><span data-i18n="nS">Новые правки уже на ссылке</span></div></div>
+        </div>
+      </div>
+      <h3 data-i18n="c5h">Без чёрного ящика</h3>
+      <p data-i18n="c5p">Каждая версия — на тестовой ссылке. Видите прогресс, а не «почти готово».</p>
+    </article>
+
+    <article class="card rv">
+      <div class="viz viz-heat">
+        <div class="heat" id="heat"></div>
+        <div class="heat-lg"><span data-i18n="heatL">правки и обновления после запуска</span><span class="hl"><span data-i18n="less">меньше</span><i></i><i></i><i></i><i></i><span data-i18n="more">больше</span></span></div>
+      </div>
+      <h3 data-i18n="c6h">После запуска — на связи</h3>
+      <p data-i18n="c6p">Правки, новые разделы, цены в меню — пишете, и я обновляю.</p>
+    </article>
+  </div>
+</section>
+
+<!-- РАБОТЫ -->
+<section id="works" class="sec">
+  <div class="sec-head rv">
+    <span class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="worksTag">Работы</span></span>
+    <h2 data-i18n="worksH">Уже работает</h2>
+    <p class="sub" data-i18n="worksSub">Живые сайты, а не картинки — листайте.</p>
+  </div>
+  <div class="car rv" id="car">
+    <div class="car-stage" id="carStage"></div>
+  </div>
+  <div class="car-info rv">
+    <small class="mono" id="wType"></small>
+    <h3 id="wTitle"></h3>
+    <p id="wDesc"></p>
+    <div class="car-ctl">
+      <button class="rnd" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <a class="btn btn-light" id="wLink" href="#" target="_blank" rel="noopener"><span data-i18n="openSite">Открыть сайт</span> <svg class="ic" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <button class="rnd" id="next" aria-label="Вперёд"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- УСЛУГИ -->
+<section id="services" class="sec">
+  <div class="sec-head rv">
+    <span class="tag"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><span data-i18n="srvTag">Услуги</span></span>
+    <h2 data-i18n="srvH">Что могу собрать</h2>
+    <p class="sub" data-i18n="srvSub">Жмите «Обсудить» — сообщение уже набрано.</p>
+  </div>
+  <div class="srv" id="srv"></div>
+</section>
+
+<!-- ПОДХОД -->
+<section id="process" class="sec">
+  <div class="sec-head rv">
+    <span class="tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span data-i18n="prTag">Подход</span></span>
+    <h2 data-i18n="prH">От «привет» до запуска</h2>
+    <p class="sub" data-i18n="prSub">Шесть шагов. Потяните ползунок.</p>
+  </div>
+  <div class="proc rv">
+    <div class="proc-viz" id="procViz"></div>
+    <div class="proc-txt">
+      <small class="mono" id="procNum">01 / 06 · разговор</small>
+      <h3 id="procH"></h3>
+      <p id="procP"></p>
+      <div class="range-wrap">
+        <input type="range" id="procRange" min="1" max="6" step="1" value="1" aria-label="Шаг">
+        <div class="range-ticks" id="procTicks"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- СВЯЗЬ -->
+<section id="contact" class="sec">
+  <div class="contact rv">
+    <span class="tag"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20.5l1.5-4.6A8 8 0 1121 12z"/></svg><span data-i18n="ctTag">Связь</span></span>
+    <h2 data-i18n="ctH">Напишите — через 15 минут у идеи будет план</h2>
+    <p class="sub" data-i18n="ctSub">Выберите тему — сообщение уже набрано.</p>
+    <div class="ct-chips" id="ctChips"></div>
+    <p class="free"><i class="pulse"></i><span data-i18n="free">Консультация бесплатная</span></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-big" aria-hidden="true">WHYSAC</div>
+  <div class="foot-row">
+    <span>© <span id="yr">2026</span> whysac · <span data-i18n="footS">сайты, лендинги, магазины</span></span>
+    <a href="https://t.me/whysac" target="_blank" rel="noopener">t.me/whysac ↗</a>
+  </div>
+</footer>
+
+<!-- нижний док -->
+<nav class="dock" id="dock" aria-label="Навигация">
+  <a href="#home" data-sec="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span data-i18n="dHome">Главная</span></a>
+  <a href="#why" data-sec="why"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="dWhy">Почему я</span></a>
+  <a href="#works" data-sec="works"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span data-i18n="dWorks">Работы</span></a>
+  <a href="#services" data-sec="services"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18"/></svg><span data-i18n="dSrv">Услуги</span></a>
+  <a href="#process" data-sec="process"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16.5 9"/></svg><span data-i18n="dPr">Подход</span></a>
+  <a href="#contact" data-sec="contact"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20.5l1.5-4.6A8 8 0 1121 12z"/></svg><span data-i18n="dCt">Связь</span></a>
+  <a href="https://t.me/whysac" target="_blank" rel="noopener" class="dock-tg" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 4.5L2.8 11.7c-.9.4-.9 1.5 0 1.8l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.3l2.6-2.6 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.3c.2-.9-.7-1.7-1.6-1.4zM9.6 14.4l8.6-7.6"/></svg></a>
+</nav>
+
+<div class="cur-glow" id="curGlow" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
