@@ -39,8 +39,8 @@ body.loading{overflow:hidden}
 .ld-bar i{display:block;height:100%;width:0;background:var(--g);box-shadow:0 0 12px var(--g)}
 
 /* ---------- background ---------- */
-#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
-.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 120% 80% at 50% 0%,transparent 40%,rgba(3,7,5,.85) 100%)}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-2;opacity:.5}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(3,7,5,.5),rgba(3,7,5,.5)),radial-gradient(ellipse 130% 85% at 50% 0%,transparent 22%,rgba(3,7,5,.8) 100%)}
 #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--g3),var(--g));box-shadow:0 0 10px var(--g)}
 .cur-glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(61,255,143,.08),transparent 65%);transition:opacity .4s;opacity:0}
 
