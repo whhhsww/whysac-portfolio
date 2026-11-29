@@ -636,3 +636,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .sk-srv{grid-template-columns:1fr}.sks-rev{display:none}
   .skp-grid{grid-template-columns:repeat(2,1fr)}
 }
+
+/* в «Опыте» одна карточка — стрелки и точки не нужны */
+#prev,#next,#dots{display:none}
