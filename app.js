@@ -277,8 +277,90 @@ document.body.classList.add("loading");
   })(t0);
 })();
 
-/* ---------------- фон: живые контурные линии ---------------- */
-(function background() {
+/* ---------------- фон: «плавающая вода» — светящаяся каустика на WebGL ---------------- */
+const waterOk = (function water() {
+  const cv = $("#bg");
+  let gl;
+  try { gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, powerPreference: "low-power" }); } catch (e) {}
+  if (!gl) return false;
+  const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2 R; uniform float T; uniform vec2 M; uniform float S;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p){
+  vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+  return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + 1.), u.x), u.y);
+}
+float fbm(vec2 p){
+  float v = 0., a = .5;
+  for (int k = 0; k < 4; k++) { v += a * noise(p); p = p * 2.03 + vec2(1.7, 9.2); a *= .5; }
+  return v;
+}
+// тонкая светящаяся линия там, где поле проходит через уровень .5
+float vein(float n, float w){ float r = 1. - abs(n - .5) * 2.; return pow(r, w); }
+void main(){
+  vec2 uv = gl_FragCoord.xy / R.y * 1.6 + vec2(0., S);
+  float t = T * .045;
+  // «течение»: поле искажается другим полем, как блики на воде
+  vec2 q = vec2(fbm(uv + vec2(0., t)), fbm(uv + vec2(5.2, 1.3) - t));
+  float n1 = fbm(uv + q * 1.7 + vec2(t * .6, -t * .4));
+  float n2 = fbm(uv * 1.8 + q * 2.4 - vec2(t * .5, t * .7) + 3.1);
+  float core = vein(n1, 90.) + vein(n2, 120.) * .55;
+  float glow = vein(n1, 14.) * .22 + vein(n2, 18.) * .12;
+  float d = length(gl_FragCoord.xy - M) / R.y;
+  float light = .55 + 1.1 * exp(-d * d * 6.);
+  vec3 col = vec3(.012, .027, .02)
+    + vec3(.12, .85, .45) * glow * light
+    + mix(vec3(.25, 1., .6), vec3(.85, 1., .9), .4) * core * light * .75;
+  gl_FragColor = vec4(col, 1.);
+}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
+  const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, FS);
+  if (!v || !f) return false;
+  const pr = gl.createProgram();
+  gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p");
+  gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(pr, "R"), uT = gl.getUniformLocation(pr, "T"), uM = gl.getUniformLocation(pr, "M"), uS = gl.getUniformLocation(pr, "S");
+  let k = 1, W = 0, H = 0;
+  // рендерим в уменьшенном разрешении — линии мягче, а телефон не греется
+  function resize() {
+    W = innerWidth; H = innerHeight; k = W < 700 ? Math.min(devicePixelRatio || 1, 1.5) * .7 : .9;
+    cv.width = Math.round(W * k); cv.height = Math.round(H * k);
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+  const mouse = { x: innerWidth * .5, y: innerHeight * .3, tx: innerWidth * .5, ty: innerHeight * .3 };
+  let last = 0, t0 = performance.now(), scroll = 0;
+  function frame(now) {
+    if (!reduce) requestAnimationFrame(frame);
+    if (document.hidden || now - last < 33) return;
+    last = now;
+    mouse.x += (mouse.tx - mouse.x) * .07; mouse.y += (mouse.ty - mouse.y) * .07;
+    gl.uniform2f(uR, cv.width, cv.height);
+    gl.uniform1f(uT, (now - t0) / 1000);
+    gl.uniform2f(uM, mouse.x * k, (H - mouse.y) * k);
+    gl.uniform1f(uS, scroll * .0012);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  resize();
+  addEventListener("resize", resize);
+  addEventListener("scroll", () => (scroll = scrollY), { passive: true });
+  addEventListener("pointermove", (e) => { mouse.tx = e.clientX; mouse.ty = e.clientY; });
+  requestAnimationFrame(frame);
+  if (reduce) frame(1000);
+  return true;
+})();
+
+/* ---------------- запасной фон без WebGL: контурные линии ---------------- */
+if (!waterOk) (function background() {
   const cv = $("#bg"), ctx = cv.getContext("2d");
   let W, H, dpr, cell, cols, rows, field;
   const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999 };
@@ -402,15 +484,6 @@ const typer = (function () {
     const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
     items.forEach((it) => { const d = +it.dataset.depth; it.style.transform = `translate(${dx * d * 22}px, ${dy * d * 22}px)`; });
   });
-})();
-
-/* ---------------- бегущая строка ---------------- */
-(function marquee() {
-  const a = ["HTML", "CSS", "JAVASCRIPT", "REACT", "NODE.JS", "FIREBASE", "THREE.JS"];
-  const b = ["ЛЕНДИНГИ", "САЙТЫ", "МАГАЗИНЫ", "АДМИНКИ", "КАТАЛОГИ", "ВИЗИТКИ", "САЙТЫ КАФЕ"];
-  const build = (arr) => { const s = arr.map((w, i) => `<span class="${i % 2 ? "" : "o"}">${w}</span><span class="star">✦</span>`).join(""); return s + s; };
-  $("#mq1").innerHTML = build(a) ;
-  $("#mq2").innerHTML = build(b);
 })();
 
 /* ---------------- heatmap ---------------- */
