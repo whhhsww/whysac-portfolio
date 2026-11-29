@@ -639,3 +639,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* в «Опыте» одна карточка — стрелки и точки не нужны */
 #prev,#next,#dots{display:none}
+/* 5 услуг — последняя карточка добирает пустое место в ряду */
+@media (min-width:641px){.srv .scard:last-child{grid-column:span 2}}
