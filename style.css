@@ -641,3 +641,5 @@ a,button{-webkit-tap-highlight-color:transparent}
 #prev,#next,#dots{display:none}
 /* 5 услуг — последняя карточка добирает пустое место в ряду */
 @media (min-width:641px){.srv .scard:last-child{grid-column:span 2}}
+/* аватарка из Telegram вместо логотипа */
+.ld-ava,.ava-sm,.who .ava,.org-ava,.notif img,.pv-call img,.skl-tg img{object-fit:cover}
