@@ -3,6 +3,20 @@
    whysac — портфолио. Тексты RU/UA — в объекте T.
    Опыт (карусель) — SKILLS, услуги — SERVICES, этапы — STEPS.
    ============================================================ */
+
+/* ---------------- защита ----------------
+   1) сайт нельзя встроить в чужой iframe (кликджекинг) — выходим из фрейма;
+   2) копия сайта на чужом домене перекидывает на оригинал. */
+(function guard() {
+  const HOME = "https://whysac.shop";
+  const OK = ["whysac.shop", "www.whysac.shop", "localhost", "127.0.0.1"];
+  if (window.top !== window.self) {
+    document.documentElement.style.display = "none";
+    try { window.top.location.replace(location.href); } catch (e) {}
+    return;
+  }
+  if (!OK.includes(location.hostname)) location.replace(HOME + location.pathname.replace(/^\/whysac-portfolio/, "") + location.hash);
+})();
 const TG = "whysac";
 const tgLink = (msg) => "https://t.me/" + TG + (msg ? "?text=" + encodeURIComponent(msg) : "");
 const $ = (s, r = document) => r.querySelector(s);
@@ -499,7 +513,7 @@ function renderServices() {
     const msg = s.msg[lang];
     return `<article class="scard rv in"><div class="s-ic"><svg viewBox="0 0 24 24">${ICONS[s.ic]}</svg></div><h3>${h}</h3><p>${p}</p>
       <div class="stags">${tags.map((t) => `<span>${t}</span>`).join("")}</div>
-      <div class="s-foot"><small>${D.price}</small><a href="${tgLink(msg)}" target="_blank" rel="noopener">${D.discuss}</a></div></article>`;
+      <div class="s-foot"><small>${D.price}</small><a href="${tgLink(msg)}" target="_blank" rel="noopener noreferrer">${D.discuss}</a></div></article>`;
   }).join("");
 }
 
@@ -523,7 +537,7 @@ range.addEventListener("input", renderStep);
 /* ---------------- связь ---------------- */
 function renderChips() {
   $("#ctChips").innerHTML = T[lang].chips.map(([label, msg, ic, main]) =>
-    `<a class="${main ? "main" : ""}" href="${tgLink(msg)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg>${label}</a>`).join("");
+    `<a class="${main ? "main" : ""}" href="${tgLink(msg)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24">${ICONS[ic]}</svg>${label}</a>`).join("");
 }
 
 /* ---------------- reveal ---------------- */
