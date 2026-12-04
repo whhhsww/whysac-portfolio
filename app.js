@@ -59,6 +59,7 @@ const T = {
     days: ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"],
     months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
     stepWord: "шаг",
+    mq: ["Сайты", "Лендинги", "Магазины", "Анимации", "Дизайн", "Вёрстка"],
     chips: [
       ["Нужен лендинг", "Привет! Нужен лендинг. Расскажу идею:", "rocket"],
       ["Сайт для бизнеса", "Привет! Нужен сайт для бизнеса. Вот что есть:", "store"],
@@ -101,6 +102,7 @@ const T = {
     days: ["неділя", "понеділок", "вівторок", "середа", "четвер", "пʼятниця", "субота"],
     months: ["січня", "лютого", "березня", "квітня", "травня", "червня", "липня", "серпня", "вересня", "жовтня", "листопада", "грудня"],
     stepWord: "крок",
+    mq: ["Сайти", "Лендинги", "Магазини", "Анімації", "Дизайн", "Верстка"],
     chips: [
       ["Потрібен лендинг", "Привіт! Потрібен лендинг. Розповім ідею:", "rocket"],
       ["Сайт для бізнесу", "Привіт! Потрібен сайт для бізнесу. Ось що є:", "store"],
@@ -218,7 +220,7 @@ function applyLang(l) {
   $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
   moveLangPill();
   renderServices(); renderChips(); renderSkillViz(); renderWorkInfo(); renderStep(); renderFaq(); setLockTime();
-  decorateHeadings();
+  decorateHeadings(); buildMarquee();
   typer.reset();
 }
 function moveLangPill() {
@@ -556,5 +558,69 @@ document.fonts && document.fonts.ready.then(moveLangPill);
     $$(".lang button").forEach((b) => b.addEventListener("click", () => setTimeout(upd)));
     addEventListener("resize", upd);
     upd();
+  });
+})();
+
+/* ---------------- бегущая строка ---------------- */
+function buildMarquee() {
+  const items = T[lang].mq || [];
+  const unit = items.map((w, i) => `<span class="${i % 2 ? "o" : ""}">${w}</span><span class="star">✦</span>`).join("");
+  const a = $("#mqA"), b = $("#mqB");
+  if (a) a.innerHTML = unit + unit;
+  if (b) b.innerHTML = unit + unit;
+}
+
+/* ---------------- счётчики (easeOutQuart при появлении) ---------------- */
+(function counters() {
+  const els = $$("[data-count]");
+  if (!els.length) return;
+  const ease = (k) => 1 - Math.pow(1 - k, 4);
+  const obs = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    obs.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, suf = el.dataset.suffix || "", dur = reduce ? 0 : 1400, t0 = performance.now();
+    (function tick(t) {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(ease(k) * to) + suf;
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  }), { threshold: .6 });
+  els.forEach((el) => obs.observe(el));
+})();
+
+/* ---------------- кастомное кольцо-курсор ---------------- */
+(function cursorRing() {
+  const ring = $("#curRing");
+  if (!ring || !FINE || reduce) return;
+  let rx = innerWidth / 2, ry = innerHeight / 2, mx = rx, my = ry;
+  addEventListener("pointermove", (e) => {
+    mx = e.clientX; my = e.clientY; ring.classList.add("on");
+    const big = e.target.closest && e.target.closest("a,button,.card,.scard,summary,input,.chip");
+    ring.classList.toggle("lg", !!big);
+  });
+  document.addEventListener("pointerleave", () => ring.classList.remove("on"));
+  (function loop() {
+    rx += (mx - rx) * .2; ry += (my - ry) * .2;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------------- волна в футер-вордмарке ---------------- */
+(function footWave() {
+  const el = $(".foot-big");
+  if (!el) return;
+  const txt = (el.textContent || "").trim();
+  el.innerHTML = [...txt].map((c) => `<span class="fl">${c}</span>`).join("");
+  if (!FINE || reduce) return;
+  const letters = $$(".fl", el);
+  addEventListener("pointermove", (e) => {
+    const r = el.getBoundingClientRect();
+    if (e.clientY < r.top - 90 || e.clientY > r.bottom + 90) { letters.forEach((l) => l.style.setProperty("--y", "0px")); return; }
+    letters.forEach((l) => {
+      const lr = l.getBoundingClientRect(), cx = lr.left + lr.width / 2;
+      const up = Math.max(0, 1 - Math.abs(e.clientX - cx) / (r.width * .5));
+      l.style.setProperty("--y", (-up * 24).toFixed(1) + "px");
+    });
   });
 })();

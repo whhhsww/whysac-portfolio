@@ -684,3 +684,18 @@ h2.h-words.in .wd>span{transform:none}
 @media (hover:hover) and (pointer:fine){
   .card,.scard{will-change:transform}
 }
+
+/* логотип (SVG-плитка) — не обрезаем как фото */
+.logo-mark,.ld-ava{object-fit:contain}
+
+/* кастомное кольцо-курсор (приём эталонных лендингов) */
+.cur-ring{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid rgba(232,116,42,.55);border-radius:50%;pointer-events:none;z-index:70;opacity:0;transition:width .25s,height .25s,margin .25s,opacity .3s,background .25s,border-color .25s}
+.cur-ring.on{opacity:1}
+.cur-ring.lg{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(232,116,42,.08);border-color:rgba(232,116,42,.45)}
+@media (hover:none){.cur-ring{display:none}}
+
+/* бегущая строка — отступы */
+.marquee{margin:4px -24px 28px}
+
+/* футер-вордмарк: буквы поднимаются к курсору */
+.foot-big .fl{display:inline-block;will-change:transform;transform:translateY(var(--y,0px));transition:transform .25s cubic-bezier(.2,.7,.2,1);background:linear-gradient(180deg,rgba(232,116,42,.38),rgba(232,116,42,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
