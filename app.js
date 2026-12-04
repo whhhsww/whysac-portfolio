@@ -39,8 +39,8 @@ const T = {
     c1h: "Напрямую к коду", c1p: "Вопрос в Telegram — ответ от того, кто пишет код. Без испорченного телефона.",
     usual: "обычно", withMe: "со мной", start: "старт", finish: "сдача", fixed: "фикс",
     c2h: "Цена не ползёт", c2p: "Сумма называется заранее и не растёт по ходу работы.",
-    l1: "Дизайн", l2: "Вёрстка и код", l3: "Хостинг", l4: "Домен · SSL",
-    c3h: "Одни руки — весь проект", c3p: "Дизайн, вёрстка, домен и хостинг — всё в одном месте.",
+    l1: "Дизайн", l2: "Вёрстка и код", l3: "Анимации", l4: "Адаптив",
+    c3h: "Весь сайт — в одних руках", c3p: "Придумываю и собираю сайт целиком: дизайн, вёрстка и анимации — одним человеком.",
     t1: "Задача", t1s: "день 1", t2: "Макет", t2s: "день 2", t3: "Демо", t3s: "по ссылке",
     c4h: "Демо через пару дней", c4p: "Рабочая версия по ссылке, которую можно открыть на телефоне и потрогать.",
     nT: "Тестовая версия сайта", nS: "Новые правки уже на ссылке",
@@ -81,8 +81,8 @@ const T = {
     c1h: "Напряму до коду", c1p: "Питання в Telegram — відповідь від того, хто пише код. Без зіпсованого телефону.",
     usual: "зазвичай", withMe: "зі мною", start: "старт", finish: "здача", fixed: "фікс",
     c2h: "Ціна не повзе", c2p: "Сума називається заздалегідь і не зростає під час роботи.",
-    l1: "Дизайн", l2: "Верстка і код", l3: "Хостинг", l4: "Домен · SSL",
-    c3h: "Одні руки — весь проєкт", c3p: "Дизайн, верстка, домен і хостинг — усе в одному місці.",
+    l1: "Дизайн", l2: "Верстка і код", l3: "Анімації", l4: "Адаптив",
+    c3h: "Весь сайт — в одних руках", c3p: "Придумую й збираю сайт цілком: дизайн, верстка та анімації — однією людиною.",
     t1: "Задача", t1s: "день 1", t2: "Макет", t2s: "день 2", t3: "Демо", t3s: "за посиланням",
     c4h: "Демо за кілька днів", c4p: "Робоча версія за посиланням, яку можна відкрити на телефоні й помацати.",
     nT: "Тестова версія сайту", nS: "Нові правки вже за посиланням",
@@ -161,9 +161,9 @@ const FAQ = [
   { q: { ru: "Сколько времени занимает?", ua: "Скільки часу займає?" },
     a: { ru: "Обычно 3–7 дней: лендинг быстрее, каталог с товарами дольше. Точный срок скажу после того, как обсудим задачу.",
          ua: "Зазвичай 3–7 днів: лендинг швидше, каталог із товарами довше. Точний термін скажу після того, як обговоримо задачу." } },
-  { q: { ru: "Нужен ли свой домен и хостинг?", ua: "Чи потрібен свій домен і хостинг?" },
-    a: { ru: "Нет. Подключаю домен, хостинг и SSL под ключ — вам останется только пользоваться готовым сайтом.",
-         ua: "Ні. Підключаю домен, хостинг і SSL під ключ — вам залишиться тільки користуватися готовим сайтом." } },
+  { q: { ru: "Что именно вы делаете?", ua: "Що саме ви робите?" },
+    a: { ru: "Только сам сайт: дизайн, вёрстку и анимации. Собираю готовую страницу под вашу задачу — от лендинга до магазина. Где её разместить — подскажу.",
+         ua: "Тільки сам сайт: дизайн, верстку та анімації. Збираю готову сторінку під вашу задачу — від лендингу до магазину. Де її розмістити — підкажу." } },
   { q: { ru: "Как проходит работа и оплата?", ua: "Як проходить робота й оплата?" },
     a: { ru: "Сначала обсуждаем задачу, потом показываю рабочую версию по тестовой ссылке. Договариваемся об оплате так, чтобы вам было спокойно — детали обсудим в личных сообщениях.",
          ua: "Спочатку обговорюємо задачу, потім показую робочу версію за тестовим посиланням. Домовляємося про оплату так, щоб вам було спокійно — деталі обговоримо в приватних повідомленнях." } },
@@ -185,8 +185,8 @@ const STEPS = [
     ua: ["код", "Верстка", "Пишу сайт руками — швидкий, легкий і акуратний і на телефоні, і на компʼютері."] },
   { ru: ["тест", "Тестовая ссылка", "Вы открываете сайт по ссылке, пишете правки — я вношу их и обновляю версию."],
     ua: ["тест", "Тестове посилання", "Ви відкриваєте сайт за посиланням, пишете правки — я вношу їх і оновлюю версію."] },
-  { ru: ["запуск", "Запуск на домене", "Подключаю домен и SSL, настраиваю превью для соцсетей. Сайт открыт для всех."],
-    ua: ["запуск", "Запуск на домені", "Підключаю домен і SSL, налаштовую прев'ю для соцмереж. Сайт відкритий для всіх."] },
+  { ru: ["запуск", "Готовый сайт", "Отдаю финальную версию и помогаю её опубликовать: настраиваю превью для соцсетей, проверяю на телефоне и компьютере."],
+    ua: ["запуск", "Готовий сайт", "Віддаю фінальну версію й допомагаю її опублікувати: налаштовую прев'ю для соцмереж, перевіряю на телефоні та комп'ютері."] },
   { ru: ["поддержка", "Поддержка", "После запуска остаюсь на связи: цены, фото, новые разделы — пишете, обновляю."],
     ua: ["підтримка", "Підтримка", "Після запуску залишаюся на звʼязку: ціни, фото, нові розділи — пишете, оновлюю."] },
 ];
@@ -195,10 +195,10 @@ const stepViz = (i, L) => {
   switch (i) {
     case 0: return `<div class="pv pv-card"><div class="pv-call"><img src="avatar.jpg" alt=""><div><b>${ru ? "Созвон · 15 минут" : "Дзвінок · 15 хвилин"}</b><small>${ru ? "идёт разговор" : "триває розмова"} · 00:14:52</small></div><div class="wave">${[10,18,26,14,22,8,20,12].map((h, k) => `<i style="height:${h}px;animation-delay:${k * .1}s"></i>`).join("")}</div></div>
       <div class="pv-list"><small>${ru ? "задача — записано текстом" : "задача — записано текстом"}</small><div><b>✓</b>${ru ? "Какие разделы нужны" : "Які розділи потрібні"}</div><div><b>✓</b>${ru ? "Стиль и примеры" : "Стиль і приклади"}</div><div><b>✓</b>${ru ? "Сроки и цена" : "Терміни й ціна"}</div></div></div>`;
-    case 1: return `<div class="pv pv-card"><div class="pv-wire"><i class="big"></i><i></i><i></i><i></i><i></i></div><div class="sw"><i style="background:#03130a;border:1px solid #1f3328"></i><i style="background:#0d6b3a"></i><i style="background:#1fd06f"></i><i style="background:#3dff8f"></i><i style="background:#ecfff3"></i></div></div>`;
+    case 1: return `<div class="pv pv-card"><div class="pv-wire"><i class="big"></i><i></i><i></i><i></i><i></i></div><div class="sw"><i style="background:#fff6ea;border:1px solid #d9c6a8"></i><i style="background:#b85617"></i><i style="background:#f29145"></i><i style="background:#e8742a"></i><i style="background:#2c1e0e"></i></div></div>`;
     case 2: return `<div class="pv pv-card pv-code"><span class="t">&lt;section</span> <span class="a">class</span>=<span class="s">"hero"</span><span class="t">&gt;</span><br>&nbsp;&nbsp;<span class="t">&lt;h1&gt;</span>${ru ? "Ваш бренд" : "Ваш бренд"}<span class="t">&lt;/h1&gt;</span><br>&nbsp;&nbsp;<span class="t">&lt;a</span> <span class="a">href</span>=<span class="s">"#order"</span><span class="t">&gt;</span>${ru ? "Заказать" : "Замовити"}<span class="t">&lt;/a&gt;</span><br><span class="t">&lt;/section&gt;</span><div class="pbar"><i></i></div></div>`;
-    case 3: return `<div class="pv pv-card"><div class="pv-url"><b>●</b> test.yourbrand.com</div><div class="pv-wire"><i class="big" style="border-style:solid;background:rgba(61,255,143,.06)"></i><i></i><i></i></div><div class="toast">✓ ${ru ? "Правка #3 внесена · 4 мин" : "Правку #3 внесено · 4 хв"}</div></div>`;
-    case 4: return `<div class="pv pv-card pv-dom"><div class="rocket">🚀</div><div class="big">yourbrand.com</div><span class="ok">✓ SSL</span><span class="ok">✓ ${ru ? "Домен" : "Домен"}</span><span class="ok">✓ ${ru ? "Онлайн" : "Онлайн"}</span></div>`;
+    case 3: return `<div class="pv pv-card"><div class="pv-url"><b>●</b> test.yourbrand.com</div><div class="pv-wire"><i class="big" style="border-style:solid;background:rgba(232,116,42,.06)"></i><i></i><i></i></div><div class="toast">✓ ${ru ? "Правка #3 внесена · 4 мин" : "Правку #3 внесено · 4 хв"}</div></div>`;
+    case 4: return `<div class="pv pv-card pv-dom"><div class="rocket">🚀</div><div class="big">${ru ? "Сайт готов" : "Сайт готовий"}</div><span class="ok">✓ ${ru ? "Онлайн" : "Онлайн"}</span><span class="ok">✓ ${ru ? "Адаптив" : "Адаптив"}</span><span class="ok">✓ ${ru ? "Быстрый" : "Швидкий"}</span></div>`;
     case 5: return `<div class="pv viz-chat" style="display:flex;flex-direction:column;gap:12px"><div class="bub in">${ru ? "Поменяйте цену капучино на 65 ₴ 🙏" : "Змініть ціну капучино на 65 ₴ 🙏"}<small>09:41</small></div><div class="bub out">${ru ? "Готово ✓ уже на сайте" : "Готово ✓ вже на сайті"}<small>09:45 ✓✓</small></div></div>`;
   }
 };
@@ -218,6 +218,7 @@ function applyLang(l) {
   $$(".lang button").forEach((b) => b.classList.toggle("on", b.dataset.lang === l));
   moveLangPill();
   renderServices(); renderChips(); renderSkillViz(); renderWorkInfo(); renderStep(); renderFaq(); setLockTime();
+  decorateHeadings();
   typer.reset();
 }
 function moveLangPill() {
@@ -245,68 +246,62 @@ document.body.classList.add("loading");
   })(t0);
 })();
 
-/* ---------------- фон: «цифровой дождь» в стиле Матрицы ---------------- */
-(function matrix() {
-  const cv = $("#bg"), ctx = cv.getContext("2d", { alpha: false });
+/* ---------------- фон: тёплые «живые» пятна (оранж + бежевый) ---------------- */
+(function warmbg() {
+  const cv = $("#bg"), ctx = cv.getContext("2d");
   if (!ctx) return;
-  // катакана + цифры + технические знаки — как в оригинальной «Матрице»
-  const GLYPHS = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789:.=*+-¦｜<>╌01".split("");
-  let W, H, dpr, cols, fontSize, drops, speeds, heads;
-  const mouse = { x: -9999, y: -9999 };
+  // палитра тёплых пятен — от янтаря до мягкого оранжевого
+  const COL = [[244, 158, 78], [232, 116, 42], [247, 196, 128], [214, 120, 46], [240, 180, 110]];
+  let W, H, dpr;
+  const blobs = [];
+  const mouse = { x: .5, y: .4, tx: .5, ty: .4 };
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    fontSize = W < 700 ? 15 : 17;
-    cols = Math.ceil(W / fontSize) + 1;
-    drops = new Float32Array(cols);
-    speeds = new Float32Array(cols);
-    heads = new Array(cols);
-    for (let i = 0; i < cols; i++) {
-      drops[i] = Math.random() * -(H / fontSize);
-      speeds[i] = 0.45 + Math.random() * 0.55;
-      heads[i] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  }
+  function init() {
+    const n = innerWidth < 700 ? 5 : 7;
+    blobs.length = 0;
+    for (let i = 0; i < n; i++) {
+      blobs.push({
+        x: Math.random(), y: Math.random(),
+        r: (innerWidth < 700 ? .46 : .4) + Math.random() * .26,
+        c: COL[i % COL.length],
+        ax: Math.random() * 6.28, ay: Math.random() * 6.28,
+        sx: .006 + Math.random() * .008, sy: .006 + Math.random() * .008,
+        drift: .05 + Math.random() * .06,
+      });
     }
-    ctx.fillStyle = "#030705";
-    ctx.fillRect(0, 0, W, H);
   }
   let last = 0;
   function draw(now) {
     if (!reduce) requestAnimationFrame(draw);
-    if (document.hidden || now - last < 50) return; // ~20 к/с — плавный дождь, телефон не греется
+    if (document.hidden || now - last < 33) return; // ~30 к/с
     last = now;
-    // полупрозрачная заливка оставляет за символами затухающий зелёный шлейф
-    ctx.fillStyle = "rgba(3,7,5,.075)";
-    ctx.fillRect(0, 0, W, H);
-    ctx.font = fontSize + 'px "JetBrains Mono", ui-monospace, monospace';
-    ctx.textBaseline = "top";
-    for (let i = 0; i < cols; i++) {
-      const x = i * fontSize, y = drops[i] * fontSize;
-      // символ головы иногда меняется — «мерцание» столбца
-      if (Math.random() > 0.86) heads[i] = GLYPHS[(Math.random() * GLYPHS.length) | 0];
-      const dx = x - mouse.x, dy = y - mouse.y;
-      const near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 240);
-      // ведущий символ — яркий, с зелёным свечением; у курсора белеет
-      ctx.shadowColor = "#3dff8f";
-      ctx.shadowBlur = 7 + near * 12;
-      ctx.fillStyle = near > 0.35 ? "#eafff3" : "#bfffdd";
-      ctx.fillText(heads[i], x, y);
-      // символ сразу за головой — чистый зелёный, без свечения
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(61,255,143,.55)";
-      ctx.fillText(GLYPHS[(i * 7 + (drops[i] | 0)) % GLYPHS.length], x, y - fontSize);
-      // сброс столбца за нижним краем — с разбросом, чтобы капли не падали рядами
-      if (y > H && Math.random() > 0.975) { drops[i] = Math.random() * -20; speeds[i] = 0.45 + Math.random() * 0.55; }
-      drops[i] += speeds[i];
+    mouse.x += (mouse.tx - mouse.x) * .05;
+    mouse.y += (mouse.ty - mouse.y) * .05;
+    ctx.clearRect(0, 0, W, H);
+    const big = Math.max(W, H);
+    for (const b of blobs) {
+      b.ax += b.sx; b.ay += b.sy;
+      const cx = (b.x + Math.cos(b.ax) * b.drift + (mouse.x - .5) * .05) * W;
+      const cy = (b.y + Math.sin(b.ay) * b.drift + (mouse.y - .5) * .05) * H;
+      const rr = b.r * big;
+      const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, rr);
+      const [r, gr, bl] = b.c;
+      g.addColorStop(0, `rgba(${r},${gr},${bl},.3)`);
+      g.addColorStop(.6, `rgba(${r},${gr},${bl},.08)`);
+      g.addColorStop(1, `rgba(${r},${gr},${bl},0)`);
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 6.2832); ctx.fill();
     }
-    ctx.shadowBlur = 0;
   }
-  resize();
-  addEventListener("resize", resize);
-  addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-  requestAnimationFrame(draw);
-  if (reduce) for (let k = 0; k < 60; k++) draw(k * 60); // статичный «застывший» кадр без анимации
+  resize(); init();
+  addEventListener("resize", () => { resize(); init(); });
+  addEventListener("pointermove", (e) => { mouse.tx = e.clientX / innerWidth; mouse.ty = e.clientY / innerHeight; });
+  if (reduce) draw(0); else requestAnimationFrame(draw);
 })();
 
 /* ---------------- печатающийся заголовок ---------------- */
@@ -477,6 +472,41 @@ function renderChips() {
 /* ---------------- reveal ---------------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .14, rootMargin: "0px 0px -40px 0px" });
 function revealNow() { $$(".rv:not(.in)").forEach((el) => io.observe(el)); }
+
+/* ---------------- заголовки «по словам» (приём эталонных лендингов) ---------------- */
+const hio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); hio.unobserve(e.target); } }), { threshold: .2, rootMargin: "0px 0px -8% 0px" });
+function decorateHeadings() {
+  $$("h2[data-i18n]").forEach((h) => {
+    const words = (h.textContent || "").split(/\s+/).filter(Boolean);
+    h.innerHTML = words.map((w, i) => `<span class="wd"><span style="transition-delay:${(i * .06).toFixed(2)}s">${w}</span></span>`).join(" ");
+    h.classList.add("h-words");
+    h.classList.remove("in");
+    hio.observe(h);
+  });
+}
+
+/* ---------------- магнитные кнопки + наклон карточек (только мышь) ---------------- */
+const FINE = matchMedia("(hover:hover) and (pointer:fine)").matches;
+if (FINE && !reduce) {
+  // магнит: кнопка слегка тянется к курсору
+  $$(".btn, .dock-tg, .rnd, .s-foot a").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const mx = e.clientX - (r.left + r.width / 2), my = e.clientY - (r.top + r.height / 2);
+      el.style.transform = `translate(${mx * .22}px, ${my * .3}px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+  // наклон + блик у карточек
+  $$(".card, .scard").forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 5}deg) rotateY(${(x - .5) * 6}deg) translateY(-4px)`;
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+}
 
 /* ---------------- док + прогресс + шапка ---------------- */
 (function nav() {
